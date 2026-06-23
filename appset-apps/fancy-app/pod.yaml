@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: fancy-app
+  labels:
+    app: fancy-app
+spec:
+  containers:
+    - name: fancy-app
+      image: nginx:alpine
+      ports:
+        - containerPort: 80

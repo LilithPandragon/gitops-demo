@@ -1,0 +1,42 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: apps
+  namespace: argocd
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+    - git:
+        repoURL: https://github.com/LilithPandragon/gitops-demo.git
+        revision: HEAD
+        files:
+          - path: appset-charts/**/config.yaml
+  template:
+    metadata:
+      name: 'chart-{{ .path.basename }}'
+    spec:
+      destination:
+        namespace: 'chart-{{ .path.basename }}'
+        server: https://kubernetes.default.svc
+      project: default
+      sources:
+        - repoURL: https://github.com/LilithPandragon/gitops-demo.git
+          targetRevision: HEAD
+          ref: values
+        - repoURL: '{{ .myRepoURL }}'
+          targetRevision: '{{ .myVersion }}'
+          chart: '{{ .myChart }}'
+          helm:
+            releaseName: '{{ .myChart }}'
+            valueFiles:
+              - $values/platform/{{ .path.basename }}/values.yaml
+              - $values/platform/{{ .path.basename }}/dev-infra/values.yaml
+            ignoreMissingValueFiles: true
+      syncPolicy:
+        automated:
+          enabled: true
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true
