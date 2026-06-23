@@ -5,9 +5,9 @@ metadata:
   namespace: argocd
 spec:
   destinations:
-    - name: '*'
-      namespace: my-first-namespace
-      server: https://kubernetes.default.svc
+  - name: '*'
+    namespace: my-first-namespace
+    server: https://kubernetes.default.svc
   namespaceResourceWhitelist:
-    - group: apps
-      kind: Deployment
+  - group: apps
+    kind: Deployment    

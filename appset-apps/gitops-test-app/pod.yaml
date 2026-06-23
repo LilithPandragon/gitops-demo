@@ -1,18 +1,14 @@
 apiVersion: v1
 kind: Pod
 metadata:
-  name: gitops-test-app
   labels:
-    app: gitops-test-app
+    run: nginx
+  name: nginx
 spec:
   containers:
-    - name: app
-      image: nginx:alpine
-      volumeMounts:
-        - name: config
-          mountPath: /etc/config
-          readOnly: true
-  volumes:
-    - name: config
-      configMap:
-        name: gitops-test-config
+  - image: nginx:1.19
+    name: nginx
+    resources: {}
+  dnsPolicy: ClusterFirst
+  restartPolicy: Always
+status: {}

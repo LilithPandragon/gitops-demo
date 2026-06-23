@@ -5,21 +5,21 @@ metadata:
   namespace: argocd
 spec:
   generators:
-    - git:
-        repoURL: https://github.com/LilithPandragon/gitops-demo.git
-        revision: HEAD
-        files:
-          - path: appset-apps/*
+  - git:
+      repoURL: https://github.com/LilithPandragon/gitops-demo.git
+      revision: HEAD
+      directories:
+      - path: appset-apps/*
   template:
     metadata:
-      name: 'apps-{{path.basename}}'
+      name: 'apps-{{ path.basename }}'
     spec:
       destination:
-        namespace: apps-{{path.basename}}
+        namespace: apps-{{ path.basename }}
         server: https://kubernetes.default.svc
       project: default
       source:
-        path: '{{path}}'
+        path: '{{ path }}'
         repoURL: https://github.com/LilithPandragon/gitops-demo.git
         targetRevision: HEAD
       syncPolicy:
@@ -28,4 +28,4 @@ spec:
           prune: true
           selfHeal: true
         syncOptions:
-          - CreateNamespace=true
+        - CreateNamespace=true
